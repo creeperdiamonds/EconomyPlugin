@@ -1,0 +1,168 @@
+name: EconomyPlugin
+version: '1.0.0'
+main: com.economy.plugin.EconomyPlugin
+api-version: 1.21
+author: creeper_diamonds
+description: A comprehensive economy plugin for Minecraft servers
+website: https://github.com/creeperdiamonds/EconomyPlugin
+
+commands:
+  worth:
+    description: Check the worth of an item
+    usage: /worth [item]
+    permission: economy.worth
+  sell:
+    description: Sell items
+    usage: /sell [hand|all|item]
+    permission: economy.sell
+  sellall:
+    description: Sell all sellable items
+    usage: /sellall [item]
+    permission: economy.sellall
+  sellgui:
+    description: Open sell GUI
+    usage: /sellgui
+    permission: economy.sellgui
+  buy:
+    description: Buy items
+    usage: /buy <item> [amount]
+    permission: economy.buy
+  shop:
+    description: Open shop interface
+    usage: /shop
+    permission: economy.shop
+  auctionhouse:
+    description: Open auction house
+    usage: /auctionhouse
+    permission: economy.actionhouse
+  ah:
+    description: Open auction house (alias)
+    usage: /ah
+    permission: economy.actionhouse
+  economy:
+    description: Economy administration commands
+    usage: /economy <subcommand> [args...]
+    permission: economy.admin
+  balancetop:
+    description: Show top balances
+    usage: /balancetop [page] [size]
+    permission: economy.balancetop
+  baltop:
+    description: Show top balances (alias)
+    usage: /baltop [page] [size]
+    permission: economy.balancetop
+  transactions:
+    description: View transaction history
+    usage: /transactions <subcommand> [args...]
+    permission: economy.transactions
+  balance:
+    description: Check balance
+    usage: /balance [player]
+    permission: economy.balance
+  bal:
+    description: Check balance (alias)
+    usage: /bal [player]
+    permission: economy.balance
+  pay:
+    description: Pay money to another player
+    usage: /pay <player> <amount>
+    permission: economy.pay
+  pricelore:
+    description: Manage price display on items
+    usage: /pricelore <subcommand> [args...]
+    permission: economy.pricelore
+  vip:
+    description: Manage VIP economy buffs
+    usage: /vip <subcommand> [args...]
+    permission: economy.vip.admin
+  order:
+    description: Manage player orders
+    usage: /order [subcommand] [args...]
+    permission: economy.order
+  setprice:
+    description: Set item prices
+    usage: /setprice <buy|sell> <item> <price>
+    permission: economy.admin
+
+permissions:
+  economy.*:
+    description: All economy permissions
+    children:
+      economy.worth: true
+      economy.sell: true
+      economy.sellall: true
+      economy.sellgui: true
+      economy.buy: true
+      economy.shop: true
+      economy.actionhouse: true
+      economy.admin: true
+      economy.balancetop: true
+      economy.transactions: true
+      economy.balance: true
+      economy.pay: true
+      economy.pricelore: true
+      economy.vip.admin: true
+      economy.order: true
+      economy.transactions.others: true
+      economy.transactions.clear: true
+      economy.transactions.toggle: true
+  economy.worth:
+    description: Check item worth
+    default: true
+  economy.sell:
+    description: Sell items
+    default: true
+  economy.sellall:
+    description: Sell all items
+    default: true
+  economy.sellgui:
+    description: Use sell GUI
+    default: true
+  economy.buy:
+    description: Buy items
+    default: true
+  economy.shop:
+    description: Access shop
+    default: true
+  economy.actionhouse:
+    description: Use auction house
+    default: true
+  economy.admin:
+    description: Economy administration
+    default: op
+  economy.balancetop:
+    description: View balance top
+    default: true
+  economy.transactions:
+    description: View own transactions
+    default: true
+  economy.transactions.others:
+    description: View others' transactions
+    default: op
+  economy.transactions.clear:
+    description: Clear transaction logs
+    default: op
+  economy.transactions.toggle:
+    description: Toggle transaction logging
+    default: op
+  economy.balance:
+    description: Check balance
+    default: true
+  economy.balance.others:
+    description: Check others' balance
+    default: op
+  economy.pay:
+    description: Pay other players
+    default: true
+  economy.pricelore:
+    description: Manage price display on items
+    default: true
+  economy.vip.admin:
+    description: Manage VIP economy buffs
+    default: op
+  economy.vip:
+    description: Individual VIP permission
+    default: false
+  economy.order:
+    description: Use order system
+    default: true

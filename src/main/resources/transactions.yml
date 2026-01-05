@@ -1,0 +1,18 @@
+# Transaction log storage file
+# This file is automatically managed by the EconomyPlugin
+# Do not edit manually unless you know what you're doing
+
+# Example format:
+# transactions:
+#   timestamp_1234567890:
+#     player_uuid: "player-uuid-here"
+#     player_name: "PlayerName"
+#     type: "BUY"
+#     item: "DIAMOND"
+#     amount: 1
+#     price: 100.0
+#     target_uuid: "target-uuid-here"
+#     target_name: "TargetName"
+#     reason: "Purchase description"
+
+transactions: {}

@@ -1,0 +1,12 @@
+# Player balances storage file
+# This file is automatically managed by the EconomyPlugin
+# Do not edit manually unless you know what you're doing
+
+# Example format:
+# balances:
+#   player-uuid-here: 1000.0
+# playerNames:
+#   player-uuid-here: "PlayerName"
+
+balances: {}
+playerNames: {}

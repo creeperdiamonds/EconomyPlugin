@@ -1,0 +1,700 @@
+economy:
+  # Starting balance for new players
+  starting_balance: 1000.0
+  
+  # Currency settings
+  currency:
+    symbol: "$"
+    name_singular: "Dollar"
+    name_plural: "Dollars"
+    format: "#,##0.00"
+    
+  # Maximum balance a player can have
+  max_balance: 10000000.0
+  
+  # Minimum balance (can go negative for debt)
+  min_balance: -10000.0
+  
+  # Auto-save settings
+  auto_save:
+    enabled: true
+    interval_minutes: 5
+    backup_on_save: true
+    max_backups: 10
+    
+  # Database settings
+  storage:
+    type: "yaml"  # yaml, mysql, sqlite
+    file: "balances.yml"
+    mysql:
+      host: "localhost"
+      port: 3306
+      database: "economy"
+      username: "root"
+      password: "password"
+      table: "balances"
+
+# ===== VIP ECONOMY BUFFS =====
+vip_buffs:
+  # Enable/disable VIP buff system
+  enabled: true
+  
+  # Default buff multiplier for VIP players (1.0 = no buff, 1.5 = 50% more)
+  default_multiplier: 1.5
+  
+  # VIP players list (can be username or UUID)
+  vip_players:
+    # Examples:
+    # "playername123": 1.5  # 50% bonus
+    # "550e8400-e29b-41d4-a716-446655440000": 2.0  # 100% bonus (double price)
+    # "admin_user": 3.0  # 200% bonus (triple price)
+  
+  # Auto-save VIP list
+  auto_save: true
+  
+  # Message settings
+  show_buff_messages: true
+  buff_message: "§6[VIP] §aYou received a %bonus%% bonus on this sale!"
+item_lore:
+  # Enable/disable price display on items
+  enabled: true
+  
+  # Which prices to show
+  show_sell_price: true
+  show_buy_price: true
+  
+  # Price formatting
+  price_format: "${price}"  # Use ${price} as placeholder
+  sell_color: "§a"  # Green for sell prices
+  buy_color: "§6"   # Gold for buy prices
+  
+  # When to update item lore
+  update_on_pickup: true
+  update_on_buy: true
+  update_on_sell: true
+  update_on_command: true
+  update_on_join: false  # Set to true to auto-update on server join
+  
+  # Lore position (top or bottom of existing lore)
+  lore_position: "bottom"
+
+# ===== ORDER SYSTEM =====
+orders:
+  # Enable/disable order system
+  enabled: true
+  
+  # Order settings
+  expiry_hours: 24  # Orders expire after 24 hours
+  max_orders_per_player: 5  # Maximum active orders per player
+  min_order_price: 10.0  # Minimum price per item for orders
+  
+  # GUI settings
+  gui_title: "Order Browser"
+  show_expired_orders: false
+
+# ===== TAX SYSTEM =====
+tax:
+  enabled: true
+  
+  # Transaction taxes
+  transaction_tax:
+    enabled: true
+    rate: 0.02  # 2%
+    min_amount: 1.0
+    max_amount: 10000.0
+    
+  # Sell tax
+  sell_tax:
+    enabled: true
+    rate: 0.03  # 3%
+    
+  # Buy tax  
+  buy_tax:
+    enabled: true
+    rate: 0.02  # 2%
+    
+  # Transfer tax
+  transfer_tax:
+    enabled: true
+    rate: 0.05  # 5%
+    
+  # Wealth tax (hourly collection)
+  wealth_tax:
+    enabled: true
+    threshold: 10000.0  # Only tax balances above this
+    rate: 0.01  # 1%
+    
+  # Progressive tax brackets
+  progressive_tax:
+    enabled: false
+    brackets:
+      "0-1000": 0.01
+      "1000-10000": 0.03
+      "10000-50000": 0.05
+      "50000+": 0.08
+      
+  # Tax exemptions
+  exemptions:
+    vip_players: true
+    staff_members: true
+    custom_exempt_players: []
+    
+  # Tax collection settings
+  collection:
+    interval_minutes: 60  # Collect wealth tax every hour
+    notify_players: true
+    server_account: "server_tax"
+
+# ===== SHOP SYSTEM =====
+shop:
+  enabled: true
+  
+  # Shop tax
+  tax_rate: 0.05  # 5%
+  
+  # Dynamic pricing
+  dynamic_pricing:
+    enabled: true
+    update_interval_minutes: 10
+    price_fluctuation: 0.2  # 20% max fluctuation
+    demand_factor: 0.1  # How much demand affects price
+    
+  # Bulk discounts
+  bulk_discounts:
+    enabled: true
+    tiers:
+      "10+": 0.05  # 5% off for 10+ items
+      "32+": 0.10  # 10% off for 32+ items
+      "64+": 0.15  # 15% off for 64+ items
+      
+  # Player shops
+  player_shops:
+    enabled: true
+    max_shops_per_player: 3
+    max_items_per_shop: 27
+    shop_fee: 1000.0  # Cost to create a shop
+    listing_fee: 10.0  # Cost per item listing
+    
+  # Shop categories
+  categories:
+    building:
+      name: "Building Blocks"
+      icon: "STONE"
+      color: "GRAY"
+    tools:
+      name: "Tools & Weapons"
+      icon: "DIAMOND_PICKAXE"
+      color: "AQUA"
+    food:
+      name: "Food & Farming"
+      icon: "BREAD"
+      color: "GREEN"
+    rare:
+      name: "Rare Items"
+      icon: "EMERALD"
+      color: "YELLOW"
+    special:
+      name: "Special Items"
+      icon: "NETHER_STAR"
+      color: "PURPLE"
+
+# ===== AUCTION HOUSE =====
+auction_house:
+  enabled: true
+  
+  # Auction settings
+  max_auctions_per_player: 10
+  auction_duration_hours: 24
+  max_bid_increment: 0.10  # 10% minimum bid increase
+  
+  # Fees
+  listing_fee: 50.0  # Cost to list an item
+  sale_fee: 0.05  # 5% of final sale price
+  buy_now_fee: 0.03  # 3% extra for buy now option
+  
+  # Buy now option
+  buy_now:
+    enabled: true
+    markup: 0.20  # 20% above starting bid
+    
+  # Categories
+  categories:
+    tools: "Tools & Weapons"
+    armor: "Armor & Equipment"
+    blocks: "Building Blocks"
+    food: "Food & Farming"
+    rare: "Rare & Valuable"
+    other: "Other Items"
+
+# ===== BANK SYSTEM =====
+bank:
+  enabled: true
+  
+  # Interest system
+  interest:
+    enabled: true
+    rate: 0.001  # 0.1% per day
+    compound: true
+    min_balance: 1000.0  # Minimum balance to earn interest
+    max_interest: 1000.0  # Maximum daily interest
+    
+  # Loans
+  loans:
+    enabled: true
+    max_loan_amount: 10000.0
+    interest_rate: 0.05  # 5% interest rate
+    repayment_days: 30
+    collateral_required: true
+    collateral_ratio: 1.5  # Need 150% collateral for loan
+    
+  # Bank accounts
+  accounts:
+    checking:
+      enabled: true
+      fee: 5.0  # Monthly fee
+      overdraft_allowed: true
+      overdraft_fee: 10.0
+      
+    savings:
+      enabled: true
+      min_balance: 100.0
+      interest_bonus: 0.0005  # Extra 0.05% interest
+      
+    investment:
+      enabled: true
+      risk_levels:
+        low:
+          return_rate: 0.002  # 0.2% daily
+          risk_factor: 0.01
+        medium:
+          return_rate: 0.005  # 0.5% daily
+          risk_factor: 0.05
+        high:
+          return_rate: 0.01  # 1%0 daily
+          risk_factor: 0.15
+
+# ===== LOTTERY SYSTEM =====
+lottery:
+  enabled: true
+  
+  # Basic lottery
+  basic:
+    enabled: true
+    ticket_price: 100.0
+    drawing_interval_hours: 6
+    max_tickets_per_player: 10
+    jackpot_percentage: 0.70  # 70% of ticket sales goes to jackpot
+    
+  # Premium lottery
+  premium:
+    enabled: true
+    ticket_price: 1000.0
+    drawing_interval_hours: 24
+    max_tickets_per_player: 5
+    jackpot_multiplier: 2.0  # 2x basic lottery jackpot
+    
+  # Instant lottery (scratch cards)
+  instant:
+    enabled: true
+    ticket_price: 50.0
+    prizes:
+      common:
+        chance: 0.70  # 70% chance
+        amount: 25.0
+      uncommon:
+        chance: 0.20  # 20% chance
+        amount: 100.0
+      rare:
+        chance: 0.09  # 9% chance
+        amount: 500.0
+      jackpot:
+        chance: 0.01  # 1% chance
+        amount: 5000.0
+
+# ===== CLAN/GUILD SYSTEM =====
+clans:
+  enabled: true
+  
+  # Clan creation
+  creation:
+    cost: 5000.0
+    min_members: 2
+    max_members: 20
+    name_min_length: 3
+    name_max_length: 16
+    
+  # Clan bank
+  bank:
+    enabled: true
+    tax_rate: 0.05  # 5% of member deposits
+    max_balance: 1000000.0
+    withdrawal_permissions: "leader,officer"
+    
+  # Clan ranks
+  ranks:
+    leader:
+      name: "Leader"
+      permissions: ["all"]
+      color: "GOLD"
+    officer:
+      name: "Officer"
+      permissions: ["bank_withdraw", "invite", "kick"]
+      color: "AQUA"
+    member:
+      name: "Member"
+      permissions: ["bank_deposit"]
+      color: "GREEN"
+    recruit:
+      name: "Recruit"
+      permissions: []
+      color: "GRAY"
+      
+  # Clan wars
+  wars:
+    enabled: true
+    cost_to_declare: 10000.0
+    reward_multiplier: 1.5  # 1.5x cost as reward
+    duration_hours: 24
+
+# ===== ACHIEVEMENTS & REWARDS =====
+achievements:
+  enabled: true
+  
+  # Achievement categories
+  categories:
+    wealth:
+      name: "Wealth Achievements"
+      color: "GOLD"
+    trading:
+      name: "Trading Achievements"
+      color: "GREEN"
+    collecting:
+      name: "Collection Achievements"
+      color: "BLUE"
+    special:
+      name: "Special Achievements"
+      color: "PURPLE"
+      
+  # Rewards
+  rewards:
+    money:
+      enabled: true
+      amounts: [100.0, 500.0, 1000.0, 5000.0, 10000.0]
+    items:
+      enabled: true
+      rare_items: ["DIAMOND", "EMERALD", "NETHERITE_INGOT"]
+    permissions:
+      enabled: true
+      permissions: ["economy.vip", "economy.premium"]
+    titles:
+      enabled: true
+      titles: ["Rich", "Merchant", "Collector", "Tycoon"]
+
+# ===== PLAYER MARKETPLACE =====
+marketplace:
+  enabled: true
+  
+  # Market stalls
+  stalls:
+    enabled: true
+    max_stalls_per_player: 2
+    stall_cost: 2000.0
+    stall_duration_days: 7
+    
+  # Item listings
+  listings:
+    max_listings_per_player: 20
+    listing_fee: 25.0
+    featured_listing_fee: 100.0
+    listing_duration_days: 14
+    
+  # Market categories
+  categories:
+    tools: "Tools & Weapons"
+    armor: "Armor & Equipment"
+    blocks: "Building Blocks"
+    food: "Food & Farming"
+    redstone: "Redstone & Mechanics"
+    rare: "Rare & Valuable"
+    custom: "Custom Items"
+
+# ===== STOCK MARKET =====
+stock_market:
+  enabled: true
+  
+  # Stock companies
+  companies:
+    diamond_mining:
+      name: "Diamond Mining Co."
+      symbol: "DMC"
+      initial_price: 1000.0
+      volatility: 0.15
+    redstone_industries:
+      name: "Redstone Industries"
+      symbol: "RSI"
+      initial_price: 500.0
+      volatility: 0.20
+    nether_corp:
+      name: "Nether Corporation"
+      symbol: "NC"
+      initial_price: 1500.0
+      volatility: 0.25
+      
+  # Trading settings
+  trading:
+    min_shares: 1
+    max_shares_per_company: 1000
+    transaction_fee: 0.01  # 1% fee
+    
+  # Market updates
+  updates:
+    interval_minutes: 30
+    news_events: true
+    price_alerts: true
+
+# ===== INVESTMENT SYSTEM =====
+investments:
+  enabled: true
+  
+  # Investment types
+  types:
+    real_estate:
+      enabled: true
+      min_investment: 10000.0
+      return_rate: 0.008  # 0.8% daily
+      risk_level: "low"
+    business:
+      enabled: true
+      min_investment: 5000.0
+      return_rate: 0.012  # 1.2% daily
+      risk_level: "medium"
+    cryptocurrency:
+      enabled: true
+      min_investment: 1000.0
+      return_rate: 0.02  # 2% daily
+      risk_level: "high"
+      
+  # Investment portfolio
+  portfolio:
+    max_investments: 10
+    diversification_bonus: 0.001  # Extra 0.1% for diversified portfolio
+    auto_reinvest: true
+
+# ===== LOGGING & ANALYTICS =====
+logging:
+  enabled: true
+  
+  # Transaction logging
+  transactions:
+    enabled: true
+    max_entries: 10000
+    log_file: "transactions.yml"
+    backup_logs: true
+    
+  # Analytics
+  analytics:
+    enabled: true
+    update_interval_minutes: 15
+    track_metrics:
+      - "total_money"
+      - "active_players"
+      - "transactions_per_hour"
+      - "top_earners"
+      - "market_trends"
+      
+  # Reports
+  reports:
+    enabled: true
+    daily_summary: true
+    weekly_report: true
+    monthly_analysis: true
+    export_format: "html"  # html, json, csv
+
+# ===== SCOREBOARD SYSTEM =====
+scoreboards:
+  not-in-team:
+    title: '  <#0D39EC>&lDeathSMP</#0D39EC>  '
+    lines:
+    - ''
+    - '#2CC222&l$ &fMoney &#2CC222%balance%'
+    - '&#2275C2&l⭐ &fTokens &#2275C2%%tokens%%'
+    - '&#FC0000🗡 &fKills &#FC0000%%kills%%'
+    - '&#D71414☠ &fDeaths &#D71414%%deaths%%'
+    - '&#00A4FC⌛ &fKeyall &#00A4FC%%timer%%'
+    - '&#FCE300⌚ &fPlaytime &#FCE300%playtime%'
+    - ''
+    - '&#A8A8A8NA East (&#00A4FC%ping%&#A8A8A8)'
+
+# ===== GUI SETTINGS =====
+gui:
+  # General settings
+  title_format: "&6&l%title%"
+  border_material: "STAINED_GLASS_PANE"
+  border_color: 15
+  
+  # Scoreboard
+  scoreboard:
+    enabled: true
+    title: "&6&lEconomy Stats"
+    update_interval_seconds: 5
+    lines:
+      - "&7Balance: &6%balance%"
+      - "&7Rank: &6%rank%"
+      - "&7Online: &6%online_players%"
+      - "&7Server Time: &6%server_time%"
+      
+  # Tab list
+  tab:
+    enabled: true
+    header: "&6&lEconomy Server &7| &f%online% online"
+    footer: "&7Your balance: &6%balance%"
+    format: "&7[%balance%] &f%player_name%"
+    update_interval_seconds: 5
+    
+  # Scoreboard
+  scoreboard:
+    enabled: true
+    title: "&6&lEconomy Stats"
+    update_interval_seconds: 5
+    lines:
+      - "&7&m------------------"
+      - "&fBalance: &6%balance%"
+      - "&fPlayers: &a%online%"
+      - "&fTime: &e%server_time%"
+      - "&7&m------------------"
+    
+  # Menus
+  menus:
+    shop:
+      size: 54
+      title: "&6&lShop"
+      category_item: "BOOK"
+    auction_house:
+      size: 54
+      title: "&6&lAuction House"
+      category_item: "GOLD_BLOCK"
+    bank:
+      size: 45
+      title: "&6&lBank"
+      category_item: "GOLD_INGOT"
+    clan:
+      size: 54
+      title: "&6&lClan Management"
+      category_item: "BANNER"
+
+# ===== MESSAGES & NOTIFICATIONS =====
+messages:
+  # General messages
+  prefix: "&6[Economy] &r"
+  success_color: "&a"
+  error_color: "&c"
+  info_color: "&7"
+  
+  # Notifications
+  notifications:
+    enabled: true
+    sound: "LEVEL_UP"
+    action_bar: true
+    chat: true
+    
+  # Message formats
+  formats:
+    balance: "&7Your balance: &6%balance%"
+    transaction: "&7%action% &6%amount% &7for %reason%"
+    tax_collected: "&7Tax collected: &6%amount%"
+    interest_earned: "&7Interest earned: &6%amount%"
+    
+  # Custom messages
+  custom:
+    insufficient_funds: "&cYou don't have enough money!"
+    transaction_success: "&aTransaction completed successfully!"
+    shop_disabled: "&cThe shop is currently disabled!"
+    auction_created: "&aAuction created successfully!"
+    clan_created: "&aClan created successfully!"
+
+# ===== INTEGRATION SETTINGS =====
+integrations:
+  # PlaceholderAPI
+  placeholder_api:
+    enabled: false  # Using our own placeholder system
+    
+  # Vault
+  vault:
+    enabled: false  # Using our own economy system
+    
+  # WorldGuard
+  world_guard:
+    enabled: true
+    region_economy: true
+    
+  # LuckPerms
+  luck_perms:
+    enabled: true
+    rank_based_economy: true
+    
+  # Essentials
+  essentials:
+    enabled: true
+    balance_sync: true
+
+# ===== PERFORMANCE SETTINGS =====
+performance:
+  # Database optimization
+  database:
+    connection_pool_size: 10
+    query_timeout: 30
+    batch_size: 100
+    
+  # Caching
+  cache:
+    enabled: true
+    player_data_ttl: 300  # 5 minutes
+    shop_data_ttl: 600     # 10 minutes
+    leaderboard_ttl: 1800  # 30 minutes
+    
+  # Async processing
+  async:
+    enabled: true
+    thread_pool_size: 4
+    queue_size: 1000
+    
+  # Memory management
+  memory:
+    cleanup_interval_minutes: 30
+    max_cached_players: 1000
+    garbage_collection: true
+
+# ===== SECURITY SETTINGS =====
+security:
+  # Anti-cheat
+  anti_cheat:
+    enabled: true
+    max_transactions_per_minute: 10
+    max_amount_per_transaction: 1000000.0
+    
+  # Logging
+  audit_log:
+    enabled: true
+    log_file: "audit.log"
+    log_level: "INFO"
+    
+  # Permissions
+  permissions:
+    strict_mode: true
+    wildcard_permissions: true
+    inheritance: true
+
+# ===== DEBUG SETTINGS =====
+debug:
+  enabled: false
+  verbose_logging: false
+  performance_monitoring: false
+  database_queries: false
+  economy_calculations: false
+
+# ===== VERSION SETTINGS =====
+version:
+  config_version: "1.0.0"
+  auto_update: true
+  backup_on_update: true
+  compatibility_mode: false
