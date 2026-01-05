@@ -6,11 +6,30 @@
 
     <groupId>com.economy</groupId>
     <artifactId>economy-plugin</artifactId>
-    <version>1.0.0</version>
+    <version>1.21.11</version>
     <packaging>jar</packaging>
 
     <name>EconomyPlugin</name>
     <description>A comprehensive economy plugin for Minecraft servers</description>
+    <url>https://github.com/creeper-diamonds/economy-plugin</url>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>creeper_diamonds</id>
+            <name>creeper_diamonds</name>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:git://github.com/creeper-diamonds/economy-plugin.git</connection>
+        <developerConnection>scm:git:ssh://github.com:creeper-diamonds/economy-plugin.git</developerConnection>
+        <url>https://github.com/creeper-diamonds/economy-plugin/tree/main</url>
+    </scm>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
