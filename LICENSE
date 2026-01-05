@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2025 creeper_diamonds
+Copyright (c) 2025-2026 creeper_diamonds
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,98 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Additional License Information and Terms
+
+This license applies to all source code, documentation, and associated files
+distributed with the EconomyPlugin project. The MIT License was chosen for
+its simplicity, permissiveness, and widespread adoption in the open source
+community.
+
+What this license allows:
+- Commercial use of the software
+- Modification and distribution of modified versions
+- Private use without disclosure
+- Sublicensing and inclusion in larger projects
+- Use in proprietary software without requiring open source of derivative works
+
+What this license requires:
+- Inclusion of the original copyright notice and license text in all copies
+- Attribution to the original author (creeper_diamonds)
+- Preservation of the same license terms for redistributed versions
+
+What this license does NOT require:
+- Disclosure of source code for modifications
+- Use of the same license for derivative works (though recommended)
+- Registration or notification of use
+- Payment of royalties or fees
+
+Project-Specific Clarifications:
+
+1. Third-Party Dependencies: This license only covers code written by the
+   project author. Third-party libraries and dependencies are subject to their
+   respective licenses, which may include additional requirements.
+
+2. Trademark Usage: The name "EconomyPlugin" and associated branding are
+   trademarks of creeper_diamonds. While the code may be freely used and
+   modified, redistribution under the same name requires explicit permission
+   to avoid confusion with the original project.
+
+3. Contribution Policy: Contributions to this project are accepted under the
+   same MIT license terms. By submitting code, contributors agree that their
+   contributions will be licensed under MIT and may be freely redistributed.
+
+4. Support and Warranty: The author provides no warranty, support, or
+   guarantee for the software. Users are responsible for testing and
+   validation in their own environments. The software is provided "as is"
+   without any implied warranties of fitness for a particular purpose.
+
+5. Liability Limitation: In no event shall the author be liable for any
+   damages arising from the use of this software, including but not limited
+   to direct, indirect, incidental, or consequential damages.
+
+6. Jurisdiction: This license is governed by the laws of the jurisdiction
+   in which the software is distributed, with preference for international
+   copyright law principles.
+
+7. License Compatibility: This MIT license is compatible with most open
+   source licenses including GPL, Apache, BSD, and others. It can be
+   incorporated into projects using different licenses without causing
+   license conflicts.
+
+8. Version Control: The license terms apply to all versions of the software
+   released under this project. Future versions may use different licenses,
+   but previously released versions will remain under their original terms.
+
+9. Attribution Guidelines: When redistributing or modifying this software,
+   please provide appropriate attribution including:
+   - Original author name (creeper_diamonds)
+   - Project name (EconomyPlugin)
+   - Link to the original repository (if applicable)
+   - Statement of modifications made (if any)
+
+10. Community Guidelines: While not legally binding, users are encouraged
+    to:
+    - Contribute improvements back to the community
+    - Respect the original project's goals and philosophy
+    - Maintain compatibility with existing configurations and APIs
+    - Provide clear documentation for significant modifications
+
+For questions about licensing or special use cases, please contact the
+project author through the official repository or communication channels.
+
+---
+
+License Summary:
+
+This is a permissive free software license that allows you to do essentially
+anything with the software, as long as you include the original copyright
+and license notice. It's simple, business-friendly, and encourages both
+commercial and non-commercial use of the software.
+
+Last updated: January 2026
+License version: MIT 1.0
+Project: EconomyPlugin
+Author: creeper_diamonds
